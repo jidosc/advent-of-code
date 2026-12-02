@@ -1,6 +1,9 @@
 import math
 
-input = [int(a) for a in open("day1.txt")]
+quantities = {}
+for n in [int(a) for a in open("2026/day1.txt")]:
+    quantities[n] = quantities.get(n, 0) + 1 
+print(math.prod(a[0] for a in sorted(quantities.items(), key=lambda t: t[1])[:3]))
 
 def part1():
     quantities = {}
@@ -35,9 +38,3 @@ def part2():
             top3[2] = (k, v)
         top3.sort(key=lambda t: t[1])
     print(top3[0][0] * top3[1][0] * top3[2][0])
-
-
-quantities = {}
-for n in input:
-    quantities[n] = quantities.get(n, 0) + 1 
-print(math.prod(a[0] for a in sorted(quantities.items(), key=lambda t: t[1])[:3]))
