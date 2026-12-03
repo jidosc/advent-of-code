@@ -33,7 +33,7 @@ def calculate_distance(program):
     total_distance = 0
     for step in program:
         if curr_waypoint.value == step: 
-            total_distance += 6
+            total_distance += waypoints.size
             continue
         while curr_waypoint.value != step:
             total_distance += 1
