@@ -1,0 +1,1 @@
+input = sorted(open("2026/day7-ex.txt").readlines(), key=lambda q: q)
