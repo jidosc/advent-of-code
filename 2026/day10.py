@@ -1,3 +1,4 @@
+from dataclasses import dataclass, field
 from queue import PriorityQueue
 
 inp = open("2026/day10.txt").readlines()
@@ -102,16 +103,21 @@ def get_bfs_directions(region, robot_coords):
             realities.append((curr[0] + 1, nex))
 
 
+@dataclass(order=True)
 class AStarNode:
+    cost: int
+    coords: list=field(compare=False)
+    previous: dataclass=field(compare=False)
+
     def __init__(self, coords):
         self.coords = coords
         self.previous: AStarNode = None
         self.cost: int = None
 
 
-def heuristic(region, goals, from_node):
+def heuristic(goals, from_node):
     return max(
-        (goals[i][0] - from_node.coords[i][0])**2 + (goals[i][1] - from_node.coords[i][1])**2
+        abs(goals[i][0] - from_node.coords[i][0]) + abs(goals[i][1] - from_node.coords[i][1])
         for i in range(len(from_node.coords))
     )
 
@@ -123,14 +129,13 @@ def get_a_star_directions(region, robot_coords):
     start_node.cost = 0
 
     waiting = PriorityQueue()
-    waiting.put((0, start_node))
+    waiting.put(start_node)
     visited = []
 
     while not waiting.empty():
-        curr: AStarNode = waiting.get()[1]
-        print(heuristic(region, goals, curr))
+        curr: AStarNode = waiting.get()
         if reached_goal(region, curr.coords):
-            steps = -1
+            steps = 0
             while curr.previous != None:
                 steps += 1
                 curr = curr.previous
@@ -141,9 +146,9 @@ def get_a_star_directions(region, robot_coords):
                 continue
             visited.append(nex)
             node = AStarNode(nex)
-            node.cost = curr.cost + 1 + heuristic(region, goals, node)
+            node.cost = curr.cost + 1 + heuristic(goals, node)
             node.previous = curr
-            waiting.put((node.cost, node))
+            waiting.put(node)
 
 total = 0
 for region in regions:
